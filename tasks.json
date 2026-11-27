@@ -1,9 +1,17 @@
-[][
+[
     {
-        "title": "buy a birthday gift",
-        "description": "within 100-200CHF",
+        "title": "buy bread",
+        "description": "dark",
+        "priority": "Medium",
+        "due_date": "03.03.2027",
+        "status": "Open",
+        "subtasks": []
+    },
+    {
+        "title": "buy me jacket",
+        "description": "warm jacket",
         "priority": "High",
-        "due_date": "12.12.2026",
+        "due_date": "01.01.2027",
         "status": "Open",
         "subtasks": []
     }

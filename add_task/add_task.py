@@ -1,6 +1,8 @@
 from datetime import datetime
 import json
+from pathlib import Path
 
+TASKS_FILE = Path(__file__).resolve().parents[1] / "tasks.json"
 
 def cancelation(value):
     if value == "0":
@@ -63,6 +65,6 @@ def add_task(tasks):
     } 
     
     tasks.append(task)
-    with open("tasks.json", "a", encoding="utf-8") as file:
+    with TASKS_FILE.open("w", encoding="utf-8") as file:
         json.dump(tasks, file, indent= 4, ensure_ascii=False)
     print(f"Task added: {title}")

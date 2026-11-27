@@ -8,9 +8,14 @@ import export_pdf.export_pdf as export_pdf_module
 import mark_done.mark_done as mark_done_module
 from edit_task.edit_task import edit_menu
 from overdue_task.overdue_task import show_overdue_tasks
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.json" #This line I'm not sure how it works
-tasks = []
 
+TASKS_FILE = Path(__file__).resolve().parent / "tasks.json"
+
+if TASKS_FILE.exists():
+    with TASKS_FILE.open(encoding="utf-8") as file:
+        tasks = json.load(file)
+else:
+    tasks = []
 def printMenu():
     print("""
     +==========================================+
