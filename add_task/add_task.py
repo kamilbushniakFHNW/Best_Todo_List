@@ -10,16 +10,21 @@ def cancelation(value):
        return True
 
 def add_task(tasks):
-    title = input("Write your title\nor enter [0] for cancel:")
-    if cancelation(title):
-        return
-    description = input("Add your description\nor enter [0] for cancel:")
+    while True:
+     title = input("Write your title:")
+     if cancelation(title):
+         return
+     elif title == "":
+         print("Name is a required field:")
+     else:
+         break
+    description = input("Add your description:")
     if cancelation(description):
         return
     priorities ={"1": "Low", "2": "Medium", "3": "High"}
     
     while True:
-        choice_priority = input("Choose priority - 1 Low, 2 Medium, 3 High [default: Medium]\nor enter [0] for cancel:")
+        choice_priority = input("Choose priority - 1 Low, 2 Medium, 3 High [default: Medium]:")
 
         if cancelation(choice_priority):
             return
@@ -30,10 +35,10 @@ def add_task(tasks):
             priority = priorities[choice_priority]
             break
         else:
-            print("Please enter 1, 2, 3 or press Enter for Medium\nor enter [0] for cancel:")
+            print("Please enter 1, 2, 3 or press Enter for Medium.")
 
     while True:
-     due_date = input("Enter due date (DD.MM.YYYY)\nor enter 0 for cancel: ")
+     due_date = input("Enter due date (DD.MM.YYYY):")
 
      if due_date == "0":
         print("Task cancelled")
