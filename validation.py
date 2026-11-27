@@ -26,13 +26,12 @@ def ask_task_index(tasks, action):
 
     Return the list index, or None if the user types the cancel key.
     """
-    prompt = f"Task number to {action} ({CANCEL_KEY} to go back): "
+    prompt = f"Task number to {action}: "
     answer = input(prompt).strip()
 
     while not is_cancel(answer) and not is_valid_task_number(answer,
                                                              len(tasks)):
-        print(f"Task not found. Enter a number from 1 to {len(tasks)}, "
-              f"or {CANCEL_KEY} to go back.")
+        print(f"Task not found. Enter a number from 1 to {len(tasks)}.")
         answer = input(prompt).strip()
 
     if is_cancel(answer):
