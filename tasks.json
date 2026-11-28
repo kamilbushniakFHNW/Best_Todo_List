@@ -1,26 +1,33 @@
 [
     {
-        "title": "buy bread",
-        "description": "dark",
+        "title": "Something important",
+        "description": "blablabla",
         "priority": "Medium",
-        "due_date": "03.03.2027",
-        "status": "Open",
-        "subtasks": []
+        "due_date": "01.03.2027",
+        "status": "Done",
+        "subtasks": [],
+        "done_date": "28.11.2026"
     },
     {
-        "title": "buy me jacket",
-        "description": "warm jacket",
+        "title": "Test TASK",
+        "description": "blablabla",
         "priority": "High",
-        "due_date": "01.01.2027",
-        "status": "Open",
-        "subtasks": []
+        "due_date": "03.12.2027",
+        "status": "Done",
+        "subtasks": [],
+        "done_date": "28.11.2026"
     },
     {
-        "title": "rororor",
-        "description": "rwf",
-        "priority": "Low",
-        "due_date": "03.08.2027",
+        "title": "old title",
+        "description": "old description",
+        "priority": "Medium",
+        "due_date": "12.12.2032",
         "status": "Open",
-        "subtasks": []
+        "subtasks": [
+            {
+                "title": "old subtasktitle",
+                "status": "Done"
+            }
+        ]
     }
 ]

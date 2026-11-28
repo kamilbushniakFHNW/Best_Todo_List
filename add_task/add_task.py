@@ -14,7 +14,7 @@ def add_task(tasks):
      title = input("Write your title:")
      if cancelation(title):
          return
-     elif title == "":
+     elif title.strip() == "":
          print("Name is a required field:")
      else:
          break

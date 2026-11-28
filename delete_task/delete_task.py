@@ -1,3 +1,4 @@
+import json
 from view_task.view_task import print_all_tasks, is_valid_task_number
 
 
@@ -10,6 +11,8 @@ def delete_task(tasks, index):
 
     if confirmation == "yes":
         removed_task = tasks.pop(index)
+        with open("tasks.json", "w", encoding="utf-8") as file:
+          json.dump(tasks, file, indent=4, ensure_ascii=False)
         print(f"Task deleted: {removed_task['title']}")
         return True
 
@@ -38,7 +41,7 @@ def select_task_to_delete(tasks):
             print("Task not found.")
 
  
-def delete_subtask(task, index):
+def delete_subtask(task, index, tasks):
     confirmation = input(
         "Are you sure you want to delete this subtask? (yes/no): "
     ).strip().lower()
@@ -51,6 +54,8 @@ def delete_subtask(task, index):
 
     if confirmation == "yes":
         removed_subtask = task["subtasks"].pop(index)
+        with open("tasks.json", "w", encoding="utf-8") as file:
+            json.dump(tasks, file, indent=4, ensure_ascii=False)
         print(f"Subtask deleted: {removed_subtask['title']}")
         return True
 
@@ -90,8 +95,8 @@ def select_subtask_to_delete(tasks):
         if is_valid_task_number(number, len(subtasks)):
             subtask_index = int(number) - 1
 
-            if delete_subtask(task, subtask_index):
-                print("Subtask list updated.")
+            if delete_subtask(task, subtask_index, tasks):
+               print("Subtask list updated.")
 
             return
         else:

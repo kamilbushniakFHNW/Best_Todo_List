@@ -1,5 +1,5 @@
 from datetime import date
-
+import json
 from subtask.subtask import ask_yes_no
 from validation import ask_task_index
 from view_task.view_task import (
@@ -54,4 +54,6 @@ def select_task_to_mark_done(tasks):
         return
 
     if mark_task_done(tasks[index]):
+        with open("tasks.json", "w", encoding="utf-8") as file:
+            json.dump(tasks, file, indent=4, ensure_ascii=False)
         print_all_tasks(tasks)

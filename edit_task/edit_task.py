@@ -1,4 +1,4 @@
-
+import json
 from datetime import datetime, date
 from view_task.view_task import print_all_tasks, is_valid_task_number
 
@@ -40,11 +40,15 @@ def edit_task(tasks):
                 continue
 
             task["title"] = new_title
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Title updated successfully.")
 
         elif choice == "2":
             new_description = input("Enter new description: ").strip()
             task["description"] = new_description
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Description updated successfully.")
 
         elif choice == "3":
@@ -57,6 +61,8 @@ def edit_task(tasks):
                 continue
 
             task["priority"] = new_priority
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Priority updated successfully.")
 
         elif choice == "4":
@@ -78,6 +84,8 @@ def edit_task(tasks):
                 continue
 
             task["due_date"] = valid_date.strftime("%d.%m.%Y")
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Due date updated successfully.")
 
         elif choice == "0":
@@ -142,6 +150,8 @@ def edit_subtask(tasks):
 
         else:
             subtask["title"] = new_title
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Subtask updated successfully.")
             return
 

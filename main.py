@@ -1,3 +1,5 @@
+import os
+from datetime import datetime
 import json
 from pathlib import Path
 import add_task.add_task as add_task_module
@@ -9,13 +11,36 @@ import mark_done.mark_done as mark_done_module
 from edit_task.edit_task import edit_menu
 from overdue_task.overdue_task import show_overdue_tasks
 
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.json"
 
-if TASKS_FILE.exists():
-    with TASKS_FILE.open(encoding="utf-8") as file:
-        tasks = json.load(file)
-else:
-    tasks = []
+def load_tasks():
+    try:
+        with open("tasks.json", "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        with open("tasks.json", "w", encoding="utf-8") as file:
+            json.dump([], file)
+
+        return []
+
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        date = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
+        backup = f"tasks_backup_{date}.json"
+
+        os.rename("tasks.json", backup)
+
+        print(f"tasks.json is broken, backup saved: {backup}")
+
+        with open("tasks.json", "w", encoding="utf-8") as file:
+            json.dump([], file)
+
+        return []
+
+
+tasks = load_tasks()
+
+
+
 def printMenu():
     print("""
     +==========================================+

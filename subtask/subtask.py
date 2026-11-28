@@ -1,3 +1,6 @@
+import json
+
+
 from view_task.view_task import (
     STATUS_OPEN,
     STATUS_DONE,
@@ -89,6 +92,8 @@ def add_subtask(tasks):
     while True:
         title = ask_subtask_title()
         create_subtask(task, title)
+        with open("tasks.json", "w", encoding="utf-8") as file:
+          json.dump(tasks, file, indent=4, ensure_ascii=False)
         print(f"Subtask added: {title}")
         print_subtasks(task)
 
@@ -116,6 +121,8 @@ def select_subtask_to_complete(tasks):
             print("Subtask not found.")
 
         if mark_subtask_done(task, int(number) - 1):
+            with open("tasks.json", "w", encoding="utf-8") as file:
+             json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Subtask marked as done.")
         else:
             print("Subtask is already done.")
@@ -145,3 +152,5 @@ def subtask_menu(tasks):
         if choice == "3":
             return
         print("Invalid choice. Please enter 1, 2 or 3.")
+
+        
