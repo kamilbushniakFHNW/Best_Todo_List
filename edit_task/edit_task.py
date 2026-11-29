@@ -8,7 +8,7 @@ def edit_title(task):
     print(f"Current title: {task['title']}")
 
     while True:
-        title = input("Enter new title: ").strip()
+        title = input("Enter a new title: ").strip()
 
         if is_cancel(title):
             return False
@@ -23,7 +23,7 @@ def edit_title(task):
 def edit_description(task):
     print(f"Current description: {task['description']}")
 
-    description = input("Enter new description: ").strip()
+    description = input("Enter a new description: ").strip()
 
     if is_cancel(description):
         return False
@@ -38,7 +38,7 @@ def edit_priority(task):
     priorities = {"1": "Low", "2": "Medium", "3": "High"}
 
     while True:
-        choice = input("Choose priority - 1 Low, 2 Medium, 3 High: ").strip()
+        choice = input("Enter a new priority - 1 Low, 2 Medium, 3 High: ").strip()
 
         if is_cancel(choice):
             return False
@@ -54,7 +54,7 @@ def edit_due_date(task):
     print(f"Current due date: {task['due_date']}")
 
     while True:
-        new_date = input("Enter new due date (DD.MM.YYYY): ").strip()
+        new_date = input("Enter a new due date (DD.MM.YYYY): ").strip()
 
         if is_cancel(new_date):
             return False
@@ -79,7 +79,7 @@ def edit_task(tasks):
         if not print_all_tasks(tasks):
             return
 
-        index = ask_task_index(tasks, "edit")
+        index = ask_task_index(tasks, "to edit")
 
         if index is None:
             return
@@ -87,12 +87,16 @@ def edit_task(tasks):
         task = tasks[index]
 
         while True:
-            print("\n===== EDIT TASK =====")
-            print(f"Selected task: {task['title']}")
-            print("1. Edit Title")
-            print("2. Edit Description")
-            print("3. Edit Priority")
-            print("4. Edit Due Date")
+            print(f"\nSelected task: {task['title']}")
+            print("""
+    ┌───────── EDIT TASK ──────────┐
+    │  [1]  Edit title             │
+    │  [2]  Edit description       │
+    │  [3]  Edit priority          │
+    │  [4]  Edit due date          │
+    │  [0]  Back                   │
+    └──────────────────────────────┘
+    """)
 
             choice = input("Enter an option: ").strip()
 

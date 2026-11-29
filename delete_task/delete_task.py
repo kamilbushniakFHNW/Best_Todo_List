@@ -8,7 +8,7 @@ from validation import is_cancel, is_valid_task_number, ask_task_index
 def delete_task(tasks, index):
     print(f"Selected task: {tasks[index]['title']}")
 
-    if not ask_yes_no("Are you sure you want to delete this task? (yes/no): "):
+    if not ask_yes_no("Are you sure you want to delete this task?"):
         print("Deletion cancelled.")
         return False
 
@@ -26,7 +26,7 @@ def select_task_to_delete(tasks):
         if not print_all_tasks(tasks):
             return
 
-        index = ask_task_index(tasks, "delete")
+        index = ask_task_index(tasks, "to delete")
 
         if index is None:
             return
@@ -39,7 +39,7 @@ def select_task_to_delete(tasks):
 def delete_subtask(task, index, tasks):
     print(f"Selected subtask: {task['subtasks'][index]['title']}")
 
-    if not ask_yes_no("Are you sure you want to delete this subtask? (yes/no): "):
+    if not ask_yes_no("Are you sure you want to delete this subtask?"):
         print("Deletion cancelled.")
         return False
 
@@ -57,7 +57,7 @@ def select_subtask_to_delete(tasks):
         if not print_all_tasks(tasks):
             return
 
-        task_index = ask_task_index(tasks, "select")
+        task_index = ask_task_index(tasks, "to select")
 
         if task_index is None:
             return
@@ -75,7 +75,7 @@ def select_subtask_to_delete(tasks):
             for index, subtask in enumerate(subtasks, start=1):
                 print(f"{index}. {subtask['title']}")
 
-            number = input("Subtask number to delete: ").strip()
+            number = input("Enter the subtask number to delete: ").strip()
 
             if is_cancel(number):
                 break
@@ -89,25 +89,3 @@ def select_subtask_to_delete(tasks):
             if delete_subtask(task, subtask_index, tasks):
                 print("Subtask list updated.")
                 return
-
-
-def delete_menu(tasks):
-    while True:
-        print("\n===== DELETE MENU =====")
-        print("1. Delete Task")
-        print("2. Delete Subtask")
-        print("0. Back to Main Menu")
-
-        choice = input("Enter an option: ").strip()
-
-        if choice == "1":
-            select_task_to_delete(tasks)
-
-        elif choice == "2":
-            select_subtask_to_delete(tasks)
-
-        elif is_cancel(choice):
-            return
-
-        else:
-            print("Invalid option. Please try again.")

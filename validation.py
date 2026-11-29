@@ -22,11 +22,11 @@ def is_valid_task_number(text, task_count):
 
 
 def ask_task_index(tasks, action):
-    """Ask for a task number, e.g. action = "mark as done".
+    """Ask for a task number, e.g. action = "to mark as done".
 
     Return the list index, or None if the user types the cancel key.
     """
-    prompt = f"Task number to {action}: "
+    prompt = f"Enter the task number {action}: "
     answer = input(prompt).strip()
 
     while not is_cancel(answer) and not is_valid_task_number(answer,

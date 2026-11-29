@@ -11,20 +11,20 @@ def cancelation(value):
 
 def add_task(tasks):
     while True:
-     title = input("Write your title:")
+     title = input("Enter your title: ")
      if cancelation(title):
          return
      elif title.strip() == "":
          print("Name is a required field:")
      else:
          break
-    description = input("Add your description:")
+    description = input("Enter your description: ")
     if cancelation(description):
         return
     priorities ={"1": "Low", "2": "Medium", "3": "High"}
     
     while True:
-        choice_priority = input("Choose priority - 1 Low, 2 Medium, 3 High [default: Medium]:")
+        choice_priority = input("Enter a priority - 1 Low, 2 Medium, 3 High [default: Medium]: ")
 
         if cancelation(choice_priority):
             return
@@ -37,8 +37,17 @@ def add_task(tasks):
         else:
             print("Please enter 1, 2, 3 or press Enter for Medium.")
 
+    print("""
+    ┌──────────── DUE DATE ────────┐
+    │  [1]  Today                  │
+    │  [2]  Tomorrow               │
+    │  [3]  In a week              │
+    │  [0]  Cancel                 │
+    └──────────────────────────────┘
+    """)
+
     while True:
-     due_date = input("Enter due date (DD.MM.YYYY, or 1 = today, 2 = tomorrow, 3 = in a week):").strip()
+     due_date = input("Enter a due date (DD.MM.YYYY) or an option: ").strip()
 
      if due_date == "0":
         print("Task cancelled")
@@ -64,8 +73,6 @@ def add_task(tasks):
      except ValueError:
          print("Invalid date format! Use DD.MM.YYYY.")
         
-
-
 
     task = {
         "title": title, 

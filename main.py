@@ -41,7 +41,7 @@ tasks = load_tasks()
 
 
 
-def printMenu():
+def print_menu():
     print("""
     +==========================================+
     |                                          |
@@ -53,41 +53,37 @@ def printMenu():
     ┌──────────── MENU ────────────┐
     │  [1]  Add task               │
     │  [2]  View tasks             │
-    │  [3]  Mark task as done      │
-    │  [4]  Delete task            │
-    │  [5]  Show overdue tasks     │
-    │  [6]  Add subtask            │
-    │  [7]  Export PDF             │
-    │  [8]  Edit tasks             │
+    │  [3]  Edit task              │
+    │  [4]  Mark task as done      │
+    │  [5]  Delete task            │
+    │  [6]  Subtasks               │
+    │  [7]  Show overdue tasks     │
+    │  [8]  Export PDF             │
     │  [0]  Exit                   │
     └──────────────────────────────┘
     """)
 
-def placeholder(action_name):
-    print(f"Feature ´action_name´ is not implemented yet")
-
-
-def getUserChoice():
+def get_user_choice():
     return input("Enter an option: ").strip()
 
-def executeTask(choice):
+def execute_choice(choice):
     match choice:
             case "1":
                 add_task_module.add_task(tasks)
             case "2":
                 view_task_module.view_tasks(tasks)
             case "3":
-                mark_done_module.select_task_to_mark_done(tasks)
+                edit_task(tasks)
             case "4":
-                delete_task_module.delete_menu(tasks)
+                mark_done_module.select_task_to_mark_done(tasks)
             case "5":
-                show_overdue_tasks(tasks)
+                delete_task_module.select_task_to_delete(tasks)
             case "6":
                 subtask_module.subtask_menu(tasks)
             case "7":
-                export_pdf_module.export_pdf(tasks)
+                show_overdue_tasks(tasks)
             case "8":
-                edit_task(tasks)
+                export_pdf_module.export_pdf(tasks)
             case "0":
                 print("Goodbye!")
                 return False
@@ -97,9 +93,9 @@ def executeTask(choice):
 
 def main():
     while True:
-        printMenu()
-        choice = getUserChoice()
-        should_continue = executeTask(choice)
+        print_menu()
+        choice = get_user_choice()
+        should_continue = execute_choice(choice)
         if not should_continue:
             break
 

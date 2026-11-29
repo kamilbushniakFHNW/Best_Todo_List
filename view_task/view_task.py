@@ -96,6 +96,6 @@ def view_tasks(tasks):
     if not has_tasks:
         return
 
-    index = ask_task_index(tasks, "see details")
+    index = ask_task_index(tasks, "to see details")
     if index is not None:
         print(format_task_details(tasks[index]))

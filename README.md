@@ -111,12 +111,12 @@ New tasks always start with the status `Open`.
 - **Start Screen:** When the program starts, the main menu displays the following options:
   - `1.` Add task
   - `2.` View tasks
-  - `3.` Mark task as done
-  - `4.` Delete task
-  - `5.` Show overdue tasks
+  - `3.` Edit task
+  - `4.` Mark task as done
+  - `5.` Delete task
   - `6.` Subtasks
-  - `7.` Export PDF
-  - `8.` Edit task
+  - `7.` Show overdue tasks
+  - `8.` Export PDF
   - `0.` Exit
 - **Cancel Hint:** The menu explains that typing `0` at any question goes back to the menu.
 - **Selection:** The user selects an option by entering a number (0–8) and pressing Enter.

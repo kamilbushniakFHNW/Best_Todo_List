@@ -33,7 +33,7 @@ def mark_task_done(task):
     open_count = count_open_subtasks(task)
     if open_count > 0:
         print(f"This task still has {open_count} open subtask(s).")
-        if not ask_yes_no("Mark them as done too? (yes/no): "):
+        if not ask_yes_no("Mark them as done too?"):
             print("Nothing changed.")
             return False
         mark_all_subtasks_done(task)
@@ -49,7 +49,7 @@ def select_task_to_mark_done(tasks):
     if not print_all_tasks(tasks):
         return
 
-    index = ask_task_index(tasks, "mark as done")
+    index = ask_task_index(tasks, "to mark as done")
     if index is None:
         return
 

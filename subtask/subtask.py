@@ -1,7 +1,7 @@
 import json
 
 from edit_task.edit_task import edit_title
-from validation import is_cancel, ask_task_index as ask_validated_task_index
+from validation import is_cancel, ask_task_index
 
 from view_task.view_task import (
     STATUS_OPEN,
@@ -36,29 +36,28 @@ def print_tasks_with_subtasks(tasks):
     return True
 
 
-def ask_task_index(tasks, prompt):
-    while True:
-        number = input(prompt).strip()
-        if is_cancel(number):
-            return None
-        if is_valid_task_number(number, len(tasks)):
-            return int(number) - 1
-        print("Task not found.")
+def ask_yes_no(question):
+    print(f"\n{question}")
+    print("""
+    ┌─────────── CONFIRM ──────────┐
+    │  [1]  Yes                    │
+    │  [2]  No                     │
+    │  [0]  Back                   │
+    └──────────────────────────────┘
+    """)
 
-
-def ask_yes_no(prompt):
     while True:
-        answer = input(prompt).strip().lower()
-        if answer == "yes":
+        answer = input("Enter an option: ").strip()
+        if answer == "1":
             return True
-        if answer == "no":
+        if answer == "2" or is_cancel(answer):
             return False
-        print("Please enter yes or no.")
+        print("Please enter 0, 1 or 2.")
 
 
 def ask_subtask_title():
     while True:
-        title = input("Subtask title: ").strip()
+        title = input("Enter the subtask title: ").strip()
         if is_cancel(title):
             return None
         if title != "":
@@ -93,7 +92,7 @@ def add_subtask(tasks):
     if not print_tasks_with_subtasks(tasks):
         return
 
-    index = ask_task_index(tasks, "Task number for the subtask: ")
+    index = ask_task_index(tasks, "for the new subtask")
     if index is None:
         return
     task = tasks[index]
@@ -108,7 +107,7 @@ def add_subtask(tasks):
         print(f"Subtask added: {title}")
         print_subtasks(task)
 
-        if not ask_yes_no("Add another subtask? (yes/no): "):
+        if not ask_yes_no("Add another subtask?"):
             return
 
 
@@ -116,7 +115,7 @@ def select_subtask_to_complete(tasks):
     if not print_tasks_with_subtasks(tasks):
         return
 
-    index = ask_task_index(tasks, "Task number of the subtask: ")
+    index = ask_task_index(tasks, "to select")
     if index is None:
         return
     task = tasks[index]
@@ -129,7 +128,7 @@ def select_subtask_to_complete(tasks):
 
     while True:
         while True:
-            number = input("Subtask number to mark as done: ").strip()
+            number = input("Enter the subtask number to mark as done: ").strip()
             if is_cancel(number):
                 return
             if is_valid_task_number(number, len(task["subtasks"])):
@@ -148,7 +147,7 @@ def select_subtask_to_complete(tasks):
             print("All subtasks of this task are done.")
             return
 
-        if not ask_yes_no("Mark another subtask as done? (yes/no): "):
+        if not ask_yes_no("Mark another subtask as done?"):
             return
 
 def edit_subtask(tasks):
@@ -156,7 +155,7 @@ def edit_subtask(tasks):
         if not print_tasks_with_subtasks(tasks):
             return
 
-        index = ask_validated_task_index(tasks, "select")
+        index = ask_task_index(tasks, "to select")
 
         if index is None:
             return
@@ -170,7 +169,7 @@ def edit_subtask(tasks):
         while True:
             print_subtasks(task)
 
-            number = input("Subtask number to edit: ").strip()
+            number = input("Enter the subtask number to edit: ").strip()
 
             if is_cancel(number):
                 break
@@ -191,24 +190,30 @@ def edit_subtask(tasks):
 
 def subtask_menu(tasks):
     while True:
-        print("\n[1] Add subtask")
-        print("[2] Mark subtask as done")
-        print("[3] Edit subtask")
-        print("[0] Back to main menu")
+        print("""
+    ┌──────── SUBTASK MENU ────────┐
+    │  [1]  Add subtask            │
+    │  [2]  Mark subtask as done   │
+    │  [3]  Edit subtask           │
+    │  [4]  Delete subtask         │
+    │  [0]  Back to main menu      │
+    └──────────────────────────────┘
+    """)
 
         choice = input("Enter an option: ").strip()
 
         if choice == "1":
             add_subtask(tasks)
-            return
         elif choice == "2":
             select_subtask_to_complete(tasks)
-            return
         elif choice == "3":
             edit_subtask(tasks)
+        elif choice == "4":
+            from delete_task.delete_task import select_subtask_to_delete
+            select_subtask_to_delete(tasks)
         elif is_cancel(choice):
             return
         else:
-            print("Invalid choice. Please enter 0, 1, 2 or 3.")
+            print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
 
         
