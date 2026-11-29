@@ -215,5 +215,8 @@ def subtask_menu(tasks):
             return
         else:
             print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
+            continue
+
+        input("\nPress Enter to continue...")
 
         
