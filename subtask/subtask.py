@@ -39,6 +39,8 @@ def print_tasks_with_subtasks(tasks):
 def ask_task_index(tasks, prompt):
     while True:
         number = input(prompt).strip()
+        if is_cancel(number):
+            return None
         if is_valid_task_number(number, len(tasks)):
             return int(number) - 1
         print("Task not found.")
@@ -57,6 +59,8 @@ def ask_yes_no(prompt):
 def ask_subtask_title():
     while True:
         title = input("Subtask title: ").strip()
+        if is_cancel(title):
+            return None
         if title != "":
             return title
         print("Title cannot be empty.")
@@ -89,10 +93,15 @@ def add_subtask(tasks):
     if not print_tasks_with_subtasks(tasks):
         return
 
-    task = tasks[ask_task_index(tasks, "Task number for the subtask: ")]
+    index = ask_task_index(tasks, "Task number for the subtask: ")
+    if index is None:
+        return
+    task = tasks[index]
 
     while True:
         title = ask_subtask_title()
+        if title is None:
+            return
         create_subtask(task, title)
         with open("tasks.json", "w", encoding="utf-8") as file:
           json.dump(tasks, file, indent=4, ensure_ascii=False)
@@ -107,7 +116,10 @@ def select_subtask_to_complete(tasks):
     if not print_tasks_with_subtasks(tasks):
         return
 
-    task = tasks[ask_task_index(tasks, "Task number of the subtask: ")]
+    index = ask_task_index(tasks, "Task number of the subtask: ")
+    if index is None:
+        return
+    task = tasks[index]
 
     if len(task["subtasks"]) == 0:
         print("This task has no subtasks yet.")
@@ -118,6 +130,8 @@ def select_subtask_to_complete(tasks):
     while True:
         while True:
             number = input("Subtask number to mark as done: ").strip()
+            if is_cancel(number):
+                return
             if is_valid_task_number(number, len(task["subtasks"])):
                 break
             print("Subtask not found.")

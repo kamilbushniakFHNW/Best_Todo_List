@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 
@@ -38,11 +38,18 @@ def add_task(tasks):
             print("Please enter 1, 2, 3 or press Enter for Medium.")
 
     while True:
-     due_date = input("Enter due date (DD.MM.YYYY):")
+     due_date = input("Enter due date (DD.MM.YYYY, or 1 = today, 2 = tomorrow, 3 = in a week):").strip()
 
      if due_date == "0":
         print("Task cancelled")
         return
+
+     if due_date == "1":
+        due_date = datetime.today().strftime("%d.%m.%Y")
+     elif due_date == "2":
+        due_date = (datetime.today() + timedelta(days=1)).strftime("%d.%m.%Y")
+     elif due_date == "3":
+        due_date = (datetime.today() + timedelta(days=7)).strftime("%d.%m.%Y")
 
      try:
         parsed_date = datetime.strptime(due_date, "%d.%m.%Y")
