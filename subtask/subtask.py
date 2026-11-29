@@ -1,5 +1,7 @@
 import json
 
+from edit_task.edit_task import edit_title
+from validation import is_cancel, ask_task_index as ask_validated_task_index
 
 from view_task.view_task import (
     STATUS_OPEN,
@@ -135,22 +137,64 @@ def select_subtask_to_complete(tasks):
         if not ask_yes_no("Mark another subtask as done? (yes/no): "):
             return
 
+def edit_subtask(tasks):
+    while True:
+        if not print_tasks_with_subtasks(tasks):
+            return
+
+        index = ask_validated_task_index(tasks, "select")
+
+        if index is None:
+            return
+
+        task = tasks[index]
+
+        if len(task["subtasks"]) == 0:
+            print("This task has no subtasks yet.")
+            continue
+
+        while True:
+            print_subtasks(task)
+
+            number = input("Subtask number to edit: ").strip()
+
+            if is_cancel(number):
+                break
+
+            if not is_valid_task_number(number, len(task["subtasks"])):
+                print("Subtask not found.")
+                continue
+
+            subtask = task["subtasks"][int(number) - 1]
+
+            if edit_title(subtask):
+                with open("tasks.json", "w", encoding="utf-8") as file:
+                    json.dump(tasks, file, indent=4, ensure_ascii=False)
+
+                print("Subtask updated successfully.")
+                print_subtasks(task)
+                return
 
 def subtask_menu(tasks):
-    print("\n[1] Add subtask")
-    print("[2] Mark subtask as done")
-    print("[3] Back to main menu")
-
     while True:
+        print("\n[1] Add subtask")
+        print("[2] Mark subtask as done")
+        print("[3] Edit subtask")
+        print("[0] Back to main menu")
+
         choice = input("Enter an option: ").strip()
+
         if choice == "1":
             add_subtask(tasks)
             return
-        if choice == "2":
+        elif choice == "2":
             select_subtask_to_complete(tasks)
             return
-        if choice == "3":
+        elif choice == "3":
+            edit_subtask(tasks)
+        elif is_cancel(choice):
             return
-        print("Invalid choice. Please enter 1, 2 or 3.")
+        else:
+            print("Invalid choice. Please enter 0, 1, 2 or 3.")
 
         

@@ -2,8 +2,7 @@
 import json
 from datetime import datetime, date
 from view_task.view_task import print_all_tasks
-from validation import is_cancel, is_valid_title, is_valid_task_number, ask_task_index
-
+from validation import is_cancel, is_valid_title, ask_task_index
 
 def edit_title(task):
     print(f"Current title: {task['title']}")
@@ -121,67 +120,3 @@ def edit_task(tasks):
                     json.dump(tasks, file, indent=4, ensure_ascii=False)
 
                 print("Task updated successfully.")
-
-
-def edit_subtask(tasks):
-    while True:
-        if not print_all_tasks(tasks):
-            return
-
-        task_index = ask_task_index(tasks, "select")
-
-        if task_index is None:
-            return
-
-        task = tasks[task_index]
-        subtasks = task["subtasks"]
-
-        if not subtasks:
-            print("This task has no subtasks.")
-            continue
-
-        while True:
-            print("\n===== SUBTASKS =====")
-
-            for index, subtask in enumerate(subtasks, start=1):
-                print(f"{index}. {subtask['title']}")
-
-            number = input("Subtask number to edit: ").strip()
-
-            if is_cancel(number):
-                break
-
-            if not is_valid_task_number(number, len(subtasks)):
-                print("Subtask not found.")
-                continue
-
-            subtask = subtasks[int(number) - 1]
-
-            if edit_title(subtask):
-                with open("tasks.json", "w", encoding="utf-8") as file:
-                    json.dump(tasks, file, indent=4, ensure_ascii=False)
-
-                print("Subtask updated successfully.")
-                return
-
-
-def edit_menu(tasks):
-    while True:
-        print("\n===== EDIT MENU =====")
-        print("1. Edit Task")
-        print("2. Edit Subtask")
-        print("0. Back to Main Menu")
-
-        choice = input("Enter an option: ").strip()
-
-        if choice == "1":
-            edit_task(tasks)
-
-        elif choice == "2":
-            edit_subtask(tasks)
-
-        elif is_cancel(choice):
-            return
-
-        else:
-            print("Invalid option. Please try again.")

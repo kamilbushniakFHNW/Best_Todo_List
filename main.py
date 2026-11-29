@@ -8,7 +8,7 @@ import delete_task.delete_task as delete_task_module
 import subtask.subtask as subtask_module
 import export_pdf.export_pdf as export_pdf_module
 import mark_done.mark_done as mark_done_module
-from edit_task.edit_task import edit_menu
+from edit_task.edit_task import edit_task
 from overdue_task.overdue_task import show_overdue_tasks
 
 
@@ -87,7 +87,7 @@ def executeTask(choice):
             case "7":
                 export_pdf_module.export_pdf(tasks)
             case "8":
-                edit_menu(tasks)
+                edit_task(tasks)
             case "0":
                 print("Goodbye!")
                 return False
