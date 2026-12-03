@@ -237,5 +237,3 @@ def subtask_menu(tasks):
             continue
 
         input("\nPress Enter to continue...")
-
-        
