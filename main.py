@@ -66,6 +66,7 @@ def print_menu():
     │  [8]  Export PDF             │
     │  [0]  Exit                   │
     └──────────────────────────────┘
+      Tip: [0] works everywhere - go back or cancel at any step.
     """)
 
 def get_user_choice():
