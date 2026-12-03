@@ -1,8 +1,7 @@
 import json
 
 from edit_task.edit_task import edit_title
-from validation import is_cancel, ask_task_index
-
+from validation import ask_task_index, is_cancel
 from view_task.view_task import (
     STATUS_OPEN,
     STATUS_DONE,
@@ -13,6 +12,7 @@ from view_task.view_task import (
 
 
 def print_tasks_with_subtasks(tasks):
+    """Print tasks grouped by status, including their subtasks."""
     if len(tasks) == 0:
         print("\nYou have no tasks yet.")
         return False
@@ -27,7 +27,10 @@ def print_tasks_with_subtasks(tasks):
                 print(format_task_line(i + 1, task))
                 for j in range(len(task["subtasks"])):
                     subtask = task["subtasks"][j]
-                    print(f"    {j + 1}. {subtask['title']} ({subtask['status']})")
+                    print(
+                        f"    {j + 1}. {subtask['title']} "
+                        f"({subtask['status']})"
+                    )
                 found = True
 
         if not found:
@@ -37,6 +40,7 @@ def print_tasks_with_subtasks(tasks):
 
 
 def ask_yes_no(question):
+    """Ask the user a yes-or-no question and return the answer."""
     print(f"\n{question}")
     print("""
     ┌─────────── CONFIRM ──────────┐
@@ -56,6 +60,7 @@ def ask_yes_no(question):
 
 
 def ask_subtask_title():
+    """Prompt for a subtask title, or return None on cancellation."""
     while True:
         title = input("Enter the subtask title: ").strip()
         if is_cancel(title):
@@ -66,13 +71,15 @@ def ask_subtask_title():
 
 
 def create_subtask(task, title):
+    """Create and append a subtask with an open status."""
     subtask = {"title": title, "status": STATUS_OPEN}
     task["subtasks"].append(subtask)
     return subtask
 
 
 def mark_subtask_done(task, index):
-    subtask = task["subtasks"][index] #index of a subtask
+    """Mark the selected subtask as done and report whether it changed."""
+    subtask = task["subtasks"][index]
     if subtask["status"] == STATUS_DONE:
         return False
     subtask["status"] = STATUS_DONE
@@ -80,15 +87,20 @@ def mark_subtask_done(task, index):
 
 
 def print_subtasks(task):
-    subtasks = task["subtasks"] #keys in dictionaries are strings
+    """Print a task's subtasks and the number completed."""
+    subtasks = task["subtasks"]
     done_count = count_done_subtasks(subtasks)
     print(f"\n{task['title']} - {done_count}/{len(subtasks)} subtasks done")
     for i in range(len(subtasks)):
         subtask = subtasks[i]
-        print(f"    {i + 1}. {subtask['title']} ({subtask['status']})")
+        print(
+            f"    {i + 1}. {subtask['title']} "
+            f"({subtask['status']})"
+        )
 
 
 def add_subtask(tasks):
+    """Add one or more subtasks to a task selected by the user."""
     if not print_tasks_with_subtasks(tasks):
         return
 
@@ -103,7 +115,7 @@ def add_subtask(tasks):
             return
         create_subtask(task, title)
         with open("tasks.json", "w", encoding="utf-8") as file:
-          json.dump(tasks, file, indent=4, ensure_ascii=False)
+            json.dump(tasks, file, indent=4, ensure_ascii=False)
         print(f"Subtask added: {title}")
         print_subtasks(task)
 
@@ -112,6 +124,7 @@ def add_subtask(tasks):
 
 
 def select_subtask_to_complete(tasks):
+    """Let the user mark subtasks of a selected task as done."""
     if not print_tasks_with_subtasks(tasks):
         return
 
@@ -128,7 +141,9 @@ def select_subtask_to_complete(tasks):
 
     while True:
         while True:
-            number = input("Enter the subtask number to mark as done: ").strip()
+            number = input(
+                "Enter the subtask number to mark as done: "
+            ).strip()
             if is_cancel(number):
                 return
             if is_valid_task_number(number, len(task["subtasks"])):
@@ -137,7 +152,7 @@ def select_subtask_to_complete(tasks):
 
         if mark_subtask_done(task, int(number) - 1):
             with open("tasks.json", "w", encoding="utf-8") as file:
-             json.dump(tasks, file, indent=4, ensure_ascii=False)
+                json.dump(tasks, file, indent=4, ensure_ascii=False)
             print("Subtask marked as done.")
         else:
             print("Subtask is already done.")
@@ -150,7 +165,9 @@ def select_subtask_to_complete(tasks):
         if not ask_yes_no("Mark another subtask as done?"):
             return
 
+
 def edit_subtask(tasks):
+    """Let the user edit a subtask title."""
     while True:
         if not print_tasks_with_subtasks(tasks):
             return
@@ -188,7 +205,9 @@ def edit_subtask(tasks):
                 print_subtasks(task)
                 return
 
+
 def subtask_menu(tasks):
+    """Display the subtask menu and dispatch the selected action."""
     while True:
         print("""
     ┌──────── SUBTASK MENU ────────┐

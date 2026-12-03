@@ -30,8 +30,10 @@ def ask_task_index(tasks, action):
     print()
     answer = input(prompt).strip()
 
-    while not is_cancel(answer) and not is_valid_task_number(answer,
-                                                             len(tasks)):
+    while (
+        not is_cancel(answer)
+        and not is_valid_task_number(answer, len(tasks))
+    ):
         print(f"Task not found. Enter a number from 1 to {len(tasks)}.")
         answer = input(prompt).strip()
 

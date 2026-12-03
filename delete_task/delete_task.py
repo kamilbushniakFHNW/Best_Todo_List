@@ -1,11 +1,13 @@
 
 import json
+
 from subtask.subtask import ask_yes_no
 from view_task.view_task import print_all_tasks
 from validation import is_cancel, is_valid_task_number, ask_task_index
 
 
 def delete_task(tasks, index):
+    """Confirm and delete the task at the given index."""
     print(f"Selected task: {tasks[index]['title']}")
 
     if not ask_yes_no("Are you sure you want to delete this task?"):
@@ -22,6 +24,7 @@ def delete_task(tasks, index):
 
 
 def select_task_to_delete(tasks):
+    """Show tasks and let the user choose one to delete."""
     while True:
         if not print_all_tasks(tasks):
             return
@@ -37,6 +40,7 @@ def select_task_to_delete(tasks):
 
 
 def delete_subtask(task, index, tasks):
+    """Confirm and delete the subtask at the given index."""
     print(f"Selected subtask: {task['subtasks'][index]['title']}")
 
     if not ask_yes_no("Are you sure you want to delete this subtask?"):
@@ -53,6 +57,7 @@ def delete_subtask(task, index, tasks):
 
 
 def select_subtask_to_delete(tasks):
+    """Show tasks and let the user choose a subtask to delete."""
     while True:
         if not print_all_tasks(tasks):
             return

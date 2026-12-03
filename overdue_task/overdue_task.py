@@ -1,4 +1,5 @@
 from datetime import datetime
+
 from view_task.view_task import format_task_line
 
 RED = "\033[31m"
@@ -6,6 +7,7 @@ RESET = "\033[0m"
 
 
 def is_overdue(task):
+    """Return whether an unfinished task's due date is in the past."""
     if task["status"] == "Done":
         return False
 
@@ -20,6 +22,7 @@ def is_overdue(task):
 
 
 def show_overdue_tasks(tasks):
+    """Print all overdue tasks, highlighting their due dates."""
     print("\n=== Overdue tasks ===")
 
     found = False

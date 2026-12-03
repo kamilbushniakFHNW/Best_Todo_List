@@ -1,10 +1,13 @@
 
 import json
 from datetime import datetime, date
+
 from view_task.view_task import print_all_tasks
 from validation import is_cancel, is_valid_title, ask_task_index
 
+
 def edit_title(task):
+    """Prompt for and update a task title."""
     print(f"Current title: {task['title']}")
 
     while True:
@@ -21,6 +24,7 @@ def edit_title(task):
 
 
 def edit_description(task):
+    """Prompt for and update a task description."""
     print(f"Current description: {task['description']}")
 
     description = input("Enter a new description: ").strip()
@@ -33,12 +37,15 @@ def edit_description(task):
 
 
 def edit_priority(task):
+    """Prompt for and update a task priority."""
     print(f"Current priority: {task['priority']}")
 
     priorities = {"1": "Low", "2": "Medium", "3": "High"}
 
     while True:
-        choice = input("Enter a new priority - 1 Low, 2 Medium, 3 High: ").strip()
+        choice = input(
+            "Enter a new priority - 1 Low, 2 Medium, 3 High: "
+        ).strip()
 
         if is_cancel(choice):
             return False
@@ -51,10 +58,13 @@ def edit_priority(task):
 
 
 def edit_due_date(task):
+    """Prompt for and update a task due date."""
     print(f"Current due date: {task['due_date']}")
 
     while True:
-        new_date = input("Enter a new due date (DD.MM.YYYY): ").strip()
+        new_date = input(
+            "Enter a new due date (DD.MM.YYYY): "
+        ).strip()
 
         if is_cancel(new_date):
             return False
@@ -75,6 +85,7 @@ def edit_due_date(task):
 
 
 def edit_task(tasks):
+    """Show tasks and let the user edit one of their fields."""
     while True:
         if not print_all_tasks(tasks):
             return
